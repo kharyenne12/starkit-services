@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Starkit Services | A Cleaner Tomorrow</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   ROOT & GENERAL
+========================= */
+
+:root {
+    --cream: #f5f4ec;
+    --white: #ffffff;
+    --green: #aa843c;
+    --dark: #17251a;
+    --sage: #dfe5d5;
+    --muted: #777d70;
+    --border: #e4e4d9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+button, a {
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.serif {
+    font-family: 'Playfair Display', serif;
+}
+
+
+/* =========================
+   WELCOME PAGE
+========================= */
+
+#welcome {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    background: #E8DFC9;
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.welcome-image {
+    position: relative;
+    overflow: hidden;
+
+    background: #E8DFC9;
+
+    background-size: cover;
+    background-position: center;
+}
+
+.welcome-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-right: 1px solid rgba(255,255,255,.65);
+}
+
+.welcome-brand {
+    position: absolute;
+    top: 42px;
+    left: 45px;
+    z-index: 2;
+}
+
+.welcome-brand img {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+.welcome-copy {
+    position: absolute;
+    bottom: 12%;
+    left: 45px;
+    right: 35px;
+    z-index: 2;
+    color: #5B4930;
+}
+
+.welcome-copy .small {
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: #aa843c;
+}
+
+.welcome-copy h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 83px);
+    line-height: 1.05;
+    font-weight: 400;
+}
+
+.welcome-copy h1 span {
+    color: #aa843c;
+}
+
+.welcome-copy p {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #aa843c;
+    line-height: 1.8;
+}
+
+.welcome-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    text-align: center;
+    position: relative;
+   background:
+    radial-gradient(circle at 50% 45%, #D8CBB2, #A99A7E 75%);(circle at 50% 45%, #D8CBB2, #A99A7E 75%);
+}
+
+
+.welcome-symbol img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin: auto;
+}
+
+.welcome-right .eyebrow {
+    color: #aa843c;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.welcome-right h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(37px, 5vw, 62px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #5B4930;
+}
+
+.welcome-right h2 span {
+    color: #aa843c;
+    font-style: italic;
+}
+
+.welcome-right p {
+    color: #5B4930;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 390px;
+    margin: 25px auto 38px;
+}
+
+.enter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+    padding: 17px 25px;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 50px;
+    background: rgba(255,255,255,.09);
+    color: #5B4930;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.enter-btn:hover {
+    background: #aa843c;
+    color: #ffffff;
+    border-color: #aa843c;
+    transform: translateY(-3px);
+}
+
+.enter-btn span {
+    font-size: 17px;
+}
+
+.welcome-bottom {
+    position: absolute;
+    bottom: 30px;
+    color: #5B4930;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+#welcome.hide {
+    opacity: 0;
+    transform: scale(1.02);
+    pointer-events: none;
+}
+
+
+/* =========================
+   MAIN WEBSITE
+========================= */
+
+#website {
+    display: none;
+    opacity: 0;
+    transition: opacity .8s ease;
+}
+
+#website.visible {
+    opacity: 1;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    height: 82px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(245,244,236,.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+    line-height: 1.3;
+    color: #043774;
+}
+
+.logo-icon img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.logo span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 500;
+    color: #aa843c;
+    transition: .25s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-cta {
+    padding: 11px 20px;
+    border: 1px solid #aa843c;
+    border-radius: 30px;
+    font-size: 10px !important;
+}
+
+.nav-cta:hover {
+    background: var(--green);
+    color: white !important;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 510px;
+    display: grid;
+    grid-template-columns: 48% 52%;
+    align-items: center;
+    background: var(--cream);
+    overflow: hidden;
+}
+
+.hero-content {
+    padding: 70px 10% 70px 11%;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero-label::before {
+    content: "";
+    width: 30px;
+    height: 1px;
+    background: var(--green);
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(43px, 5vw, 65px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+}
+
+.hero h1 span {
+    color: #aa843c;
+    font-style: italic;
+}
+
+.hero p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 420px;
+    margin: 25px 0 28px;
+}
+
+.solid-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    background: #aa843c;
+    color: #5B4930;
+    padding: 14px 23px;
+    border-radius: 30px;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.solid-btn:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+.hero-image {
+    height: 510px;
+    position: relative;
+    background:
+        linear-gradient(90deg, var(--cream), transparent 30%),
+        url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1400&q=85');
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* =========================
+   INTRO STRIP
+========================= */
+
+.intro-strip {
+    padding: 28px 8%;
+    background: #e8ebdf;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.intro-strip h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.intro-strip p {
+    max-width: 460px;
+    color: #777d70;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   SECTION GENERAL
+========================= */
+
+.section {
+    padding: 90px 8%;
+}
+
+.section-heading {
+    max-width: 540px;
+}
+
+.section-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--green);
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 500;
+    margin: 15px 0;
+    line-height: 1.2;
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+
+/* =========================
+   SERVICES
+========================= */
+
+.services-layout {
+    display: grid;
+    grid-template-columns: 30% 70%;
+    gap: 35px;
+    align-items: start;
+    margin-top: 40px;
+}
+
+.services-intro h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.services-intro p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.text-link {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 22px;
+    color: var(--green);
+    border-bottom: 1px solid var(--green);
+    padding-bottom: 5px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.service-card {
+    background: #e9eade;
+    border: 1px solid #e1e3d7;
+    border-radius: 12px;
+    padding: 25px 20px;
+    min-height: 190px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    background: #e1e7d7;
+}
+
+.service-icon {
+    font-size: 28px;
+    color: var(--green);
+    margin-bottom: 28px;
+}
+
+.service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 10px;
+    line-height: 1.8;
+    color: #777d70;
+}
+
+
+/* =========================
+   COLLECTION INFORMATION
+========================= */
+
+.collection-section {
+    padding: 0 8% 80px;
+}
+
+.collection-banner {
+    background:
+        linear-gradient(90deg, rgba(22,44,27,.96), rgba(22,44,27,.87)),
+        url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1400&q=85');
+
+    background-size: cover;
+    background-position: center;
+    color: #5B4930;
+    border-radius: 14px;
+    padding: 38px;
+    display: grid;
+    grid-template-columns: 1.3fr repeat(3, 1fr);
+    align-items: center;
+}
+
+.collection-heading small {
+    color: #d6bd83;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.collection-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+.collection-item {
+    border-left: 1px solid rgba(255,255,255,.25);
+    padding: 8px 22px;
+}
+
+.collection-item .icon {
+    color: #d6bd83;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.collection-item h3 {
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.collection-item p {
+    font-size: 10px;
+    line-height: 1.7;
+    color: #d0d3da;
+}
+
+
+/* =========================
+   ENVIRONMENTAL TIPS
+========================= */
+
+.tips-layout {
+    display: grid;
+    grid-template-columns: 30% 70%;
+    gap: 35px;
+    margin-top: 40px;
+}
+
+.tips-intro h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.tips-intro p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.tip-card {
+    background: #e9eade;
+    border-radius: 10px;
+    padding: 24px 20px;
+    transition: .3s;
+}
+
+.tip-card:hover {
+    background: #e1e7d7;
+    transform: translateY(-4px);
+}
+
+.tip-card .tip-icon {
+    font-size: 27px;
+    color: var(--green);
+    margin-bottom: 25px;
+}
+
+.tip-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.tip-card p {
+    font-size: 10px;
+    color: #777d70;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact {
+    background: #e8ebdf;
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 500;
+}
+
+.contact h2 span {
+    color: var(--green);
+    font-style: italic;
+}
+
+.contact p {
+    color: #747d70;
+    font-size: 11px;
+    line-height: 1.8;
+    max-width: 400px;
+    margin-top: 12px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #f5f4ec;
+    padding: 35px 8% 0;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 30px;
+}
+
+.footer-logo {
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-logo img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.footer-tagline {
+    text-align: center;
+    font-size: 10px;
+    color: #777d70;
+}
+
+.footer-managed {
+    text-align: right;
+}
+
+.footer-managed small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    margin-bottom: 7px;
+    font-weight: 700;
+}
+
+.footer-managed strong {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.footer-managed p {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 18px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #82897c;
+    font-size: 9px;
+}
+
+
+/* STAFF CREDIT */
+
+.staff-credit {
+    background: #17251a;
+    color: #f5f4ec;
+    padding: 15px 8%;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+.staff-credit span {
+    color: #d6bd83;
+    font-weight: 600;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 900px) {
+
+    #welcome {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-image {
+        min-height: 40vh;
+    }
+
+    .welcome-copy {
+        bottom: 30px;
+    }
+
+    .welcome-copy h1 {
+        font-size: 55px;
+    }
+
+    .welcome-right {
+        min-height: 60vh;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        height: 380px;
+    }
+
+    .services-layout,
+    .tips-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .collection-banner {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .collection-heading {
+        grid-column: 1 / -1;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .navbar {
+        padding: 0 5%;
+        height: 70px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .nav-links .nav-cta {
+        display: none;
+    }
+
+    .logo {
+        font-size: 10px;
+    }
+
+    .logo span {
+        font-size: 8px;
+    }
+
+    .hero-content {
+        padding: 65px 7%;
+    }
+
+    .hero-image {
+        height: 300px;
+    }
+
+    .intro-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px 7%;
+    }
+
+    .section {
+        padding: 65px 7%;
+    }
+
+    .service-grid,
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .collection-section {
+        padding: 0 7% 65px;
+    }
+
+    .collection-banner {
+        grid-template-columns: 1fr;
+        padding: 27px;
+    }
+
+    .collection-item {
+        border-left: none;
+        border-top: 1px solid rgba(255,255,255,.2);
+        padding: 18px 0 0;
+    }
+
+    .contact {
+        padding: 55px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .footer-tagline {
+        text-align: left;
+    }
+
+    .footer-managed {
+        text-align: left;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .welcome-image {
+        min-height: 38vh;
+    }
+
+    .welcome-copy {
+        left: 25px;
+        bottom: 25px;
+    }
+
+    .welcome-copy h1 {
+        font-size: 47px;
+    }
+
+    .welcome-brand {
+        left: 25px;
+        top: 25px;
+    }
+
+    .welcome-right {
+        min-height: 62vh;
+        padding: 35px 25px 65px;
+    }
+
+    .welcome-right h2 {
+        font-size: 42px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =================================
+     WELCOME PAGE
+================================= -->
+
+<section id="welcome">
+
+    <div class="welcome-image">
+
+        <div class="welcome-brand">
+            <img src="images/Starkit_Services_logo-removebg-preview.png">
+        </div>
+
+        <div class="welcome-copy">
+
+            <div class="small">WELCOME TO</div>
+
+            <h1>
+                Starkit<br>
+                <span>Services</span>
+            </h1>
+
+            <p>
+                Reduce. Reuse. Recycle.<br>
+                Together for a cleaner, greener tomorrow.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="welcome-right">
+
+       <div class="welcome-symbol">
+    <img src="images/Starkit_Services_logo-removebg-preview.png">
+</div>
+
+        <h2>
+            A Better World<br>
+            Starts <span>Here.</span>
+        </h2>
+
+        <p>
+            Discover smarter waste management solutions
+            and explore how responsible practices can
+            create a cleaner and more sustainable future.
+        </p>
+
+        <button class="enter-btn" onclick="enterWebsite()">
+            ENTER WEBSITE <span>→</span>
+        </button>
+
+        <div class="welcome-bottom">
+            MALAYSIA &nbsp; · &nbsp; EST. 2026
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =================================
+     MAIN WEBSITE
+================================= -->
+
+<main id="website">
+
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+   <a href="#top" class="logo">
+    <div class="logo-icon">
+        <img src="images/Starkit_Services_logo-removebg-preview.png">
+    </div>
+</a>
+
+    <div class="nav-links">
+        <a href="#top">Home</a>
+        <a href="#services">Services</a>
+        <a href="#collection">Collection</a>
+        <a href="#information">Information</a>
+        <a href="#contact" class="nav-cta">Get Involved →</a>
+    </div>
+
+</nav>
+
+
+<div id="top"></div>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            CLEANER ENVIRONMENT. BRIGHTER FUTURE.
+        </div>
+
+        <h1>
+            Managing Waste<br>
+            for a <span>Sustainable</span><br>
+            Tomorrow.
+        </h1>
+
+        <p>
+            Efficient waste management solutions
+            for cleaner communities and a healthier planet.
+            Together, we can make a difference.
+        </p>
+
+        <a href="#services" class="solid-btn">
+            Our Services &nbsp; →
+        </a>
+
+    </div>
+
+
+    <div class="hero-image"></div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="intro-strip">
+
+    <h2>Building a cleaner community.</h2>
+
+    <p>
+        From collection to recycling, we are committed
+        to responsible waste management and a more
+        sustainable environment.
+    </p>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+
+    <div class="section-label">OUR SERVICES</div>
+
+
+    <div class="services-layout">
+
+        <div class="services-intro">
+
+            <h3>
+                Responsible waste management.
+            </h3>
+
+            <p>
+                Creating better environmental practices
+                through organized collection, proper disposal
+                and recycling awareness.
+            </p>
+
+            <a href="#collection" class="text-link">
+                Explore More →
+            </a>
+
+        </div>
+
+
+        <div class="service-grid">
+
+            <div class="service-card">
+
+                <div class="service-icon">♻</div>
+
+                <h3>Waste Collection</h3>
+
+                <p>
+                    Regular and reliable waste collection
+                    services for cleaner surroundings.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">⟳</div>
+
+                <h3>Recycling Management</h3>
+
+                <p>
+                    Turning waste into new possibilities
+                    through responsible recycling.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">♧</div>
+
+                <h3>Environmental Awareness</h3>
+
+                <p>
+                    Promoting awareness for a
+                    cleaner and greener tomorrow.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- COLLECTION INFORMATION -->
+
+<section class="collection-section" id="collection">
+
+    <div class="collection-banner">
+
+        <div class="collection-heading">
+
+            <small>COLLECTION INFORMATION</small>
+
+            <h2>In the meantime.</h2>
+
+        </div>
+
+
+        <div class="collection-item">
+
+            <div class="icon">▦</div>
+
+            <h3>Collection Schedule</h3>
+
+            <p>Monday - Wednesday - Saturday</p>
+
+        </div>
+
+
+        <div class="collection-item">
+
+            <div class="icon">⌖</div>
+
+            <h3>Collection Area</h3>
+
+            <p>Klang - Selayang</p>
+
+        </div>
+
+
+        <div class="collection-item">
+
+            <div class="icon">◷</div>
+
+            <h3>Operating Hours</h3>
+
+            <p>6 am - 10 am</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ENVIRONMENTAL INFORMATION -->
+
+<section class="section" id="information">
+
+    <div class="section-label">ENVIRONMENTAL TIPS</div>
+
+
+    <div class="tips-layout">
+
+        <div class="tips-intro">
+
+            <h3>
+                Small Actions.<br>
+                Big Impact.
+            </h3>
+
+            <p>
+                Simple everyday practices can help reduce
+                waste and protect our environment.
+            </p>
+
+            <a href="#contact" class="text-link">
+                Learn More →
+            </a>
+
+        </div>
+
+
+        <div class="tips-grid">
+
+            <div class="tip-card">
+
+                <div class="tip-icon">♧</div>
+
+                <h3>Reduce</h3>
+
+                <p>
+                    Minimize unnecessary waste
+                    and consume wisely.
+                </p>
+
+            </div>
+
+
+            <div class="tip-card">
+
+                <div class="tip-icon">⟳</div>
+
+                <h3>Reuse</h3>
+
+                <p>
+                    Give useful materials
+                    a longer life.
+                </p>
+
+            </div>
+
+
+            <div class="tip-card">
+
+                <div class="tip-icon">♻</div>
+
+                <h3>Recycle</h3>
+
+                <p>
+                    Sort recyclable materials
+                    and dispose responsibly.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div>
+
+        <div class="section-label">
+            OUR COMMITMENT
+        </div>
+
+        <h2>
+            Call Us<br>
+            <span>For our services</span>
+        </h2>
+
+        <p>
+            Leader:  019-332-9884<br>
+            This Web Developer:  019-334-1915
+        </p>
+
+    </div>
+
+    <a href="#top" class="solid-btn">
+        Back to Top ↑
+    </a>
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-main">
+
+       <div class="footer-logo">
+    <img src="images/Starkit_Services_logo-removebg-preview.png">
+</div>
+
+
+        <div class="footer-tagline">
+            Cleaner Today. Greener Tomorrow.
+        </div>
+
+
+        <div class="footer-managed">
+
+            <small>Leader</small>
+
+            <!-- CHANGE STAFF NAME BELOW -->
+
+            <strong>Nor Iwani</strong>
+
+            <small>This Web Developer</small>
+
+            <!-- CHANGE STAFF NAME BELOW -->
+
+            <strong>Muhammad Kharyenne Iskandar</strong>
+
+
+            <p>Waste Management Department</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 Starkit Services. All rights reserved.
+        </span>
+
+        <span>
+            Environmental Management System
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- STAFF CREDIT AT VERY BOTTOM -->
+
+<div class="staff-credit">
+    <span>Starkit Services</span>
+</div>
+
+
+</main>
+
+
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
+<script>
+
+function enterWebsite() {
+
+    const welcome = document.getElementById("welcome");
+    const website = document.getElementById("website");
+
+    welcome.classList.add("hide");
+
+    setTimeout(() => {
+
+        welcome.style.display = "none";
+
+        website.style.display = "block";
+
+        window.scrollTo(0, 0);
+
+        requestAnimationFrame(() => {
+            website.classList.add("visible");
+        });
+
+    }, 700);
+
+}
+
+</script>
+
+</body>
+</html>
